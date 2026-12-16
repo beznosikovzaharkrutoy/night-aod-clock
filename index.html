@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Night AOD — часы</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.top{position:absolute;top:8%;color:#777;font-size:14px;letter-spacing:3px;text-transform:uppercase}
+.time{font-size:clamp(72px,22vw,120px);font-weight:200;letter-spacing:-5px;color:#d7d7d7;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #333}
+.date{font-size:17px;color:#777;margin-top:8px;letter-spacing:1px}
+.battery{margin-top:42px;display:flex;align-items:center;gap:10px;color:#666;font-size:13px}
+.batt{width:42px;height:18px;border:1px solid #444;border-radius:4px;padding:2px;position:relative}
+.fill{height:100%;width:70%;background:#555;border-radius:2px}
+.batt:after{content:"";position:absolute;right:-4px;top:5px;width:3px;height:6px;background:#444;border-radius:0 2px 2px 0}
+.bottom{position:absolute;bottom:5%;color:#333;font-size:11px;letter-spacing:2px}
+.controls{position:absolute;bottom:12%;display:flex;gap:10px;opacity:.2;transition:opacity .3s}
+.screen:active .controls{opacity:1}
+button{background:#151515;color:#aaa;border:1px solid #333;border-radius:18px;padding:10px 15px;font-size:13px}
+.red .time{color:#a52a35;text-shadow:0 0 18px #451018}.green .time{color:#8eaa8e;text-shadow:0 0 18px #182818}.blue .time{color:#8ba8c9;text-shadow:0 0 18px #172536}
+.dim .time{opacity:.42}.dim .date,.dim .battery{opacity:.35}
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+<div class="top">NIGHT • ALWAYS</div>
+<div class="time" id="time">00:00</div>
+<div class="date" id="date">ПОНЕДЕЛЬНИК, 17 ДЕКАБРЯ</div>
+<div class="battery"><div class="batt"><div class="fill" id="fill"></div></div><span id="batteryText">ЗАРЯД • —</span></div>
+<div class="controls">
+<button onclick="setColor('')">Серебро</button><button onclick="setColor('red')">Красный</button><button onclick="setColor('green')">Зелёный</button><button onclick="setColor('blue')">Синий</button><button onclick="toggleDim()">Dim</button>
+</div>
+<div class="bottom">NIGHT AOD • ТАПНИ ДЛЯ НАСТРОЕК</div>
+</div>
+<script>
+const time=document.getElementById('time'),date=document.getElementById('date'),screen=document.getElementById('screen');
+function update(){const d=new Date();time.textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false});date.textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();}update();setInterval(update,1000);
+function setColor(c){screen.classList.remove('red','green','blue');if(c)screen.classList.add(c)}
+function toggleDim(){screen.classList.toggle('dim')}
+if('getBattery' in navigator){navigator.getBattery().then(b=>{function upd(){document.getElementById('batteryText').textContent='ЗАРЯД • '+Math.round(b.level*100)+'%';document.getElementById('fill').style.width=(b.level*100)+'%'}upd();b.addEventListener('levelchange',upd)})}
+</script>
+</body></html>
